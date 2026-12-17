@@ -1,0 +1,14 @@
+[package]
+name = "horizon"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.89"
+description = "Offline English–Chinese terminal dictionary"
+readme = "README.md"
+publish = false
+
+[dependencies]
+lru = { version = "0.18", default-features = false }
+ratatui = { version = "0.30", default-features = false, features = ["crossterm"] }
+rusqlite = { version = "0.44", default-features = false, features = ["bundled", "cache"] }
+unicode-width = "0.2"

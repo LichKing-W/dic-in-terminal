@@ -1,0 +1,18 @@
+#!/bin/sh
+# Resolve the installed symlink on Linux and macOS.
+set -eu
+script=$0
+while [ -L "$script" ]; do
+    link=$(readlink "$script")
+    case "$link" in
+        /*) script=$link ;;
+        *) script=$(dirname "$script")/$link ;;
+    esac
+done
+root=$(CDPATH= cd -P "$(dirname "$script")" && pwd)
+exe=$root/target/release/horizon
+if [ ! -x "$exe" ]; then
+    cargo build --quiet --release --locked --manifest-path "$root/Cargo.toml" --target-dir "$root/target"
+fi
+export HORIZON_DB=${HORIZON_DB:-"$root/data/ecdict.sqlite3"}
+exec "$exe" "$@"

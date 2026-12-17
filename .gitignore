@@ -1,0 +1,10 @@
+/target/
+__pycache__/
+*.py[cod]
+.DS_Store
+
+# Local imports and generated SQLite files
+/data/ecdict.csv
+/data/ecdict.sqlite3
+/data/ecdict.sqlite3-*
+/data/tatoeba/
