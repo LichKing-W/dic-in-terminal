@@ -8,6 +8,20 @@
 
 ## 快速开始
 
+### Homebrew 安装
+
+支持 macOS 和 Linux 的 ARM64、x86_64 架构。安装包包含预编译程序、SQLite 词库和双语例句，装好即可离线查词。
+
+```sh
+brew install lichking-w/tap/dic
+dic -p "apple pie"
+dic
+```
+
+更新时运行 `brew update && brew upgrade lichking-w/tap/dic`。如果以前手动链接过源码版，可用 `type -a dic` 检查当前使用的版本。下文中的 `./dic` 是源码目录下的启动脚本，Homebrew 用户直接运行 `dic`。
+
+### 从源码运行
+
 以下命令在项目根目录执行。Linux 和 macOS 上首次编译需要 Rust 1.89 或更高版本、Cargo 和 C 编译器。首次获取依赖需要联网，SQLite 随程序编译。
 
 **已有 `data/ecdict.sqlite3`** 时直接运行。首次启动会自动编译发布版。
@@ -68,7 +82,7 @@ A 面显示词条、音标和分组后的中文释义，当前义项与词性标
 
 | 环境变量 | 用法 |
 | --- | --- |
-| `HORIZON_DB` | 指定兼容的 SQLite 文件，例如 `HORIZON_DB=/path/to/ecdict.sqlite3 ./dic -p apple`。默认读取项目下的 `data/ecdict.sqlite3` |
+| `HORIZON_DB` | 指定兼容的 SQLite 文件，例如 `HORIZON_DB=/path/to/ecdict.sqlite3 dic -p apple`。Homebrew 版默认读取安装包内的 `share/dic/ecdict.sqlite3`，源码版读取项目下的 `data/ecdict.sqlite3` |
 | `NO_COLOR` | 设为非空值时使用单色和反白高亮。可用 `env -u NO_COLOR ./dic` 临时恢复终端配色 |
 
 ## 项目结构与开发
@@ -108,3 +122,4 @@ cargo test --locked --release every_headword -- --ignored --nocapture
 ```
 
 词库来自 [ECDICT](https://github.com/skywind3000/ECDICT)，例句来自 [Tatoeba](https://tatoeba.org/) 贡献者和项目本地补充。见[数据统计、许可和重建步骤](docs/data.md)。
+Homebrew 安装后可在 `$(brew --prefix lichking-w/tap/dic)/share/dic/` 查看许可文件和例句作者清单 `ATTRIBUTION.txt`。
