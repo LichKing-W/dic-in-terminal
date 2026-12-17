@@ -8,3 +8,6 @@ __pycache__/
 /data/ecdict.sqlite3
 /data/ecdict.sqlite3-*
 /data/tatoeba/
+
+# Release archives
+/dic-*.tar.gz

@@ -66,18 +66,30 @@ fn parse_args() -> Result<Command, String> {
     Ok(Command::Interactive)
 }
 
+fn dictionary_path() -> PathBuf {
+    if let Some(path) = std::env::var_os("HORIZON_DB").filter(|s| !s.is_empty()) {
+        return path.into();
+    }
+    // Follow Homebrew's symlink so the executable and database use the same version.
+    if let Ok(exe) = std::env::current_exe().and_then(|path| path.canonicalize())
+        && exe.ends_with("bin/dic")
+        && let Some(prefix) = exe.parent().and_then(|bin| bin.parent())
+    {
+        return prefix.join("share/dic/ecdict.sqlite3");
+    }
+    PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("data/ecdict.sqlite3")
+}
+
 fn run() -> Result<ExitCode, String> {
     let command = parse_args().map_err(|msg| format!("{USAGE}\ndic: error: {msg}"))?;
     if matches!(command, Command::Help) {
         println!("{USAGE}\n\n{HELP}");
         return Ok(ExitCode::SUCCESS);
     }
-    let path = std::env::var_os("HORIZON_DB")
-        .map(PathBuf::from)
-        .unwrap_or_else(|| PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("data/ecdict.sqlite3"));
+    let path = dictionary_path();
     let error = |e| {
         format!(
-            "无法读取本地词库 {}（{e}）。请在项目目录运行 python3 scripts/build_db.py。",
+            "无法读取本地词库 {}（{e}）。请检查 HORIZON_DB 或词库文件。",
             path.display()
         )
     };
